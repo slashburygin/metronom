@@ -89,23 +89,15 @@ function circle(ru) {
     : 'Adjacent keys differ by one accidental. Keys on the same radius are relative major and minor, sharing a key signature. A slash separates enharmonic alternatives.', 'theory-hint'));
   return root;
 }
-export function openTheoryReference(kind, lang = 'ru') {
+export function renderTheoryReference(panel, kind, lang, onClose) {
   const ru = lang === 'ru', isCircle = kind === 'circle';
-  const dialog = el('dialog', '', 'theory-reference');
   const heading = el('div', '', 'theory-heading');
   const title = el('h2', isCircle ? (ru ? 'Кварто-квинтовый круг' : 'Circle of fifths')
     : (ru ? 'Пентатоники и блюзовые гаммы' : 'Pentatonic & blues scales'));
   title.id = 'theory-reference-title';
-  dialog.setAttribute('aria-labelledby', title.id);
   const close = el('button', ru ? 'Закрыть' : 'Close', 'btn btn--secondary');
-  close.type = 'button'; close.autofocus = true;
-  close.addEventListener('click', () => dialog.close());
+  close.type = 'button';
+  close.addEventListener('click', onClose);
   heading.append(title, close);
-  dialog.append(heading, isCircle ? circle(ru) : pentatonics(ru));
-  dialog.addEventListener('close', () => dialog.remove());
-  // Keep the app's practice/focus shortcuts from consuming Escape in this modal.
-  dialog.addEventListener('keydown', event => event.stopPropagation());
-  document.body.append(dialog);
-  dialog.showModal();
-  return dialog;
+  panel.replaceChildren(heading, isCircle ? circle(ru) : pentatonics(ru));
 }

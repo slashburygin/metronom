@@ -207,7 +207,7 @@ button { cursor: pointer; }
 
 /* Keep the same controls and audio instance when entering or leaving focus. */
 .focus-mode .practice-column,
-.focus-mode #practice-toggle,
+.focus-mode .header-actions .btn,
 .focus-mode .metronome-column > :not(.stage),
 .focus-mode .recording-panel,
 .focus-mode .guide,
@@ -970,12 +970,10 @@ kbd {
 .header { height: auto; min-height: 56px; flex-wrap: wrap; gap: 8px; padding-block: 8px; }
 .header-actions { flex-wrap: wrap; justify-content: flex-end; }
 .theory-reference {
-  width: min(800px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
-  margin: auto; padding: 24px; overflow: auto;
+  width: 100%; min-width: 0; padding: 24px; overflow: hidden;
   color: var(--color-text); background: var(--color-bg-elevated);
   border: 1px solid var(--color-border); border-radius: var(--radius-lg);
 }
-.theory-reference::backdrop { background: #0008; }
 .theory-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .theory-heading h2 { margin: 0; font-size: 22px; line-height: 1.3; }
 .theory-heading button { flex-shrink: 0; }
