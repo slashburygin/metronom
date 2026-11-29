@@ -1,3 +1,4 @@
+import { openTheoryReference } from './theory-reference.js';
 import { initRecording } from './recording-controls.js';
 import { initOffline } from './offline.js';
 import { initLessons } from './lessons.js';
@@ -46,6 +47,9 @@ const els = {
 
 // UI-only state; audio state lives on the metronome instance.
 const ui = { lang: detectLang(), view: 'digital', noteValue: DEFAULTS.noteValue, focus: false, highlightBeat: true };
+
+$('circle-reference').addEventListener('click', () => openTheoryReference('circle', ui.lang));
+$('pentatonic-reference').addEventListener('click', () => openTheoryReference('pentatonics', ui.lang));
 
 const offline = initOffline(() => ui.lang);
 
