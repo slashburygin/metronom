@@ -1,3 +1,4 @@
+import { renderTheoryReference } from './theory-reference.js';
 import { initScalePractice } from './scale-practice.js';
 import { initSongEditor } from './song-editor.js';
 import { initFingerPractice } from './finger-practice.js';
@@ -45,16 +46,36 @@ export function initLessons(getLang, onTempo, playback) {
   let failed = false;
   let active = 'lessons';
   let practiceOpen = false;
+  let panelView = 'practice';
   const app = document.querySelector('.app');
-  function setPracticeOpen(open) {
-    practiceOpen = open;
-    $('practice-panel').hidden = !open;
-    $('practice-toggle').setAttribute('aria-expanded', open);
-    app.classList.toggle('practice-open', open);
-    app.classList.toggle('songs-workspace', open && active === 'songs');
-    if (!open) { scales.stop(); songs.stop(); jazz.stop(); }
+  const referenceButtons = { circle: $('circle-reference'), pentatonics: $('pentatonic-reference') };
+  function renderReference() {
+    if (panelView === 'practice') return;
+    renderTheoryReference($('theory-panel'), panelView, getLang(), () => {
+      const opener = referenceButtons[panelView];
+      setPracticeOpen(false, panelView);
+      opener.focus();
+    });
   }
-  $('practice-toggle').addEventListener('click', () => setPracticeOpen(!practiceOpen));
+  function setPracticeOpen(open, view = 'practice') {
+    practiceOpen = open;
+    panelView = view;
+    $('practice-content').hidden = view !== 'practice';
+    $('theory-panel').hidden = view === 'practice';
+    for (const [kind, button] of Object.entries(referenceButtons)) {
+      button.setAttribute('aria-expanded', open && view === kind);
+    }
+    if (open) renderReference();
+    $('practice-panel').hidden = !open;
+    $('practice-toggle').setAttribute('aria-expanded', open && view === 'practice');
+    app.classList.toggle('practice-open', open);
+    app.classList.toggle('songs-workspace', open && view === 'practice' && active === 'songs');
+    if (!open || view !== 'practice') { scales.stop(); songs.stop(); jazz.stop(); }
+  }
+  $('practice-toggle').addEventListener('click', () => setPracticeOpen(!practiceOpen || panelView !== 'practice'));
+  for (const [kind, button] of Object.entries(referenceButtons)) {
+    button.addEventListener('click', () => setPracticeOpen(!practiceOpen || panelView !== kind, kind));
+  }
   const tabs = ['lessons', 'songs', 'textbook'];
   function showTab(id, open = true) {
     if (id !== 'lessons') jazz.stop();
@@ -80,6 +101,7 @@ export function initLessons(getLang, onTempo, playback) {
     });
   });
   function render() {
+    renderReference();
     scales.render();
     technique.render();
     recall.render();
@@ -133,11 +155,11 @@ export function initLessons(getLang, onTempo, playback) {
       }
       content.append(section);
     }
-    showTab(active, practiceOpen);
+    if (panelView === 'practice') showTab(active, practiceOpen);
   }
   fetch(`${BASE}schedule.json`).then((response) => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
   }).then((data) => { schedule = data; render(); }).catch(() => { failed = true; render(); });
-  return { handleShortcut: event => practiceOpen && active==='songs' && songs.handleShortcut(event), render, stopPlayback() { scales.stop(); songs.stop(); jazz.stop(); }, setBpm: scales.setBpm };
+  return { handleShortcut: event => practiceOpen && panelView === 'practice' && active==='songs' && songs.handleShortcut(event), render, stopPlayback() { scales.stop(); songs.stop(); jazz.stop(); }, setBpm: scales.setBpm };
 }

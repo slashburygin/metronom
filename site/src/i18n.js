@@ -2,6 +2,8 @@ export const LANGS = ['ru', 'en'];
 
 export const STRINGS = {
   en: {
+    circleReference: 'Circle of fifths',
+    pentatonicReference: 'Pentatonics',
     practiceMode: "Practice mode",
     dailyPractice: "By day",
     scalePractice: "Scales & chords",
@@ -117,6 +119,8 @@ export const STRINGS = {
     accents: { accent: 'accent', normal: 'normal', mute: 'mute' },
   },
   ru: {
+    circleReference: 'Кварто-квинтовый круг',
+    pentatonicReference: 'Пентатоники',
     practiceMode: "Режим занятия",
     dailyPractice: "По дням",
     scalePractice: "Гаммы и аккорды",

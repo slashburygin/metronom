@@ -67,6 +67,8 @@
     </div>
     <div class="header-actions">
       <button id="practice-toggle" class="btn btn--secondary" aria-expanded="false" aria-controls="practice-panel" data-i18n="lessons">Занятия</button>
+      <button id="circle-reference" class="btn btn--secondary" aria-expanded="false" aria-controls="theory-panel" data-i18n="circleReference">Кварто-квинтовый круг</button>
+      <button id="pentatonic-reference" class="btn btn--secondary" aria-expanded="false" aria-controls="theory-panel" data-i18n="pentatonicReference">Пентатоники</button>
       <a class="help-link" href="help.html" target="_blank" rel="noopener" aria-label="Руководство / User guide">?</a>
       <a class="icon-btn" href="https://github.com/slashburygin/metronom" target="_blank" rel="noopener noreferrer" data-i18n-aria="github" aria-label="Исходный код на GitHub">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -223,6 +225,7 @@
     </p>
     </div>
     <aside class="practice-column" id="practice-panel" hidden>
+      <div id="practice-content">
       <div class="segmented practice-tabs" role="tablist" data-i18n-aria="practicePanel">
         <button id="lessons-tab" role="tab" aria-controls="lessons" aria-selected="true" data-i18n="lessons">Занятия</button>
         <button id="songs-tab" role="tab" aria-controls="songs" aria-selected="false" tabindex="-1" data-i18n="songs">Композиции</button>
@@ -262,6 +265,8 @@
       <iframe id="pdf-viewer" class="pdf-viewer" title="PDF textbook" hidden></iframe>
       <a id="pdf-tab" target="_blank" rel="noopener" data-i18n="pdfTab" hidden>Открыть PDF в отдельной вкладке</a>
     </section>
+      </div>
+      <section id="theory-panel" class="card theory-reference" aria-labelledby="theory-reference-title" hidden></section>
     </aside>
   </main>
   <section id="recording-panel" class="recording-panel card"></section>
