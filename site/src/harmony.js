@@ -25,6 +25,10 @@ const NATURAL = [0, 2, 4, 5, 7, 9, 11];
 export function keysFor(type) {
   return type === 'major' ? MAJOR_KEYS : MINOR_KEYS;
 }
+export function randomScaleKey(type = 'major', currentKey = null, random = Math.random) {
+  const keys = keysFor(type).filter(key => key !== currentKey);
+  return keys[Math.floor(random() * keys.length)];
+}
 function spell(key, intervals) {
   const first = LETTERS.indexOf(key[0]);
   const root = NATURAL[first] + (key.includes('♭') ? -1 : key.includes('♯') ? 1 : 0);

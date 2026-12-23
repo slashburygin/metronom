@@ -3,12 +3,12 @@ import { createPentatonicMaterial } from './pentatonic-exercises.js';
 import { parseChord } from './chords.js';
 import { openChordReference } from './chord-reference-ui.js';
 import { createTaskHelp } from './practice-help.js';
-import { SCALE_TYPES, keysFor, scaleHarmony } from './harmony.js';
+import { SCALE_TYPES, keysFor, randomScaleKey, scaleHarmony } from './harmony.js';
 import { createPracticePlayer } from './practice-player.js';
 
 const COPY = {
   ru: {
-    key: 'Исходная тоника (концерт)', scaleType: 'Гамма', types: ['Мажор', 'Минор натуральный', 'Минор гармонический', 'Минор мелодический (джаз)'], steps: ['Гамма', 'Аккорды', 'ii–V–I', 'Импровизация', 'Пентатоника'],
+    key: 'Исходная тоника (концерт)', scaleType: 'Гамма', randomKey: 'Случайная тоника', types: ['Мажор', 'Минор натуральный', 'Минор гармонический', 'Минор мелодический (джаз)'], steps: ['Гамма', 'Аккорды', 'ii–V–I', 'Импровизация', 'Пентатоника'],
     times: ['5 мин', '7 мин', '5 мин', '13 мин', '10 мин'],
     help: 'Учебные таблицы указаны в исходной концертной тональности; в сетке аккомпанемента отображается выбранная партия инструмента. Буквы: C — до, D — ре, E — ми, F — фа, G — соль, A — ля, B — си. ♯♯ — дубль-диез.',
     tasks: [
@@ -21,7 +21,7 @@ const COPY = {
     tempo: 'Установить 60 BPM', tempoDone: 'Темп установлен: 60 BPM', previous: 'Назад', next: 'Далее', done: 'Шаг освоен', finish: 'Повторить цикл', formula: 'Ступень · аккорд · звуки 1–3–5–7',
   },
   en: {
-    key: 'Source tonic (concert)', scaleType: 'Scale', types: ['Major', 'Natural minor', 'Harmonic minor', 'Melodic minor (jazz)'], steps: ['Scale', 'Chords', 'ii–V–I', 'Improvisation', 'Pentatonic'],
+    key: 'Source tonic (concert)', scaleType: 'Scale', randomKey: 'Random tonic', types: ['Major', 'Natural minor', 'Harmonic minor', 'Melodic minor (jazz)'], steps: ['Scale', 'Chords', 'ii–V–I', 'Improvisation', 'Pentatonic'],
     times: ['5 min', '7 min', '5 min', '13 min', '10 min'],
     help: 'Study tables use the original concert key; the backing chart shows the selected instrument part. B means B natural; ♭ = flat, ♯ = sharp, ♯♯ = double sharp.',
     tasks: [
@@ -95,6 +95,13 @@ export function initScalePractice(getLang, onTempo, playback) {
     }
     label.append(select);
     select.addEventListener('change', () => { key = select.value; save(); render(); root.querySelector('select').focus(); });
+    const randomKey = element('button', s.randomKey, 'btn btn--secondary');
+    randomKey.id = 'scale-random-key';
+    randomKey.type = 'button';
+    randomKey.addEventListener('click', () => {
+      key = randomScaleKey(type, key);
+      save(); render(); root.querySelector('#scale-random-key').focus();
+    });
     const tempo = element('button', s.tempo, 'btn btn--secondary');
     tempo.addEventListener('click', () => { onTempo(60); tempo.textContent = s.tempoDone; });
     const typeLabel = element('label', s.scaleType);
@@ -114,7 +121,7 @@ export function initScalePractice(getLang, onTempo, playback) {
     });
     typeLabel.append(typeSelect);
     select.id = 'scale-root';
-    toolbar.append(label, typeLabel, tempo);
+    toolbar.append(label, typeLabel, randomKey, tempo);
     const steps = element('div', '', 'scale-steps');
     steps.setAttribute('role', 'group');
     steps.setAttribute('aria-label', getLang() === 'ru' ? 'Шаг занятия' : 'Practice step');
