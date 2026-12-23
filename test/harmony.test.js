@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MAJOR_KEYS, MINOR_KEYS, SCALE_TYPES, SCALE_INTERVALS, keysFor, scaleHarmony, majorHarmony } from '../site/src/harmony.js';
+import { MAJOR_KEYS, MINOR_KEYS, SCALE_TYPES, SCALE_INTERVALS, keysFor, randomScaleKey, scaleHarmony, majorHarmony } from '../site/src/harmony.js';
 
 test('C major chords and ii–V–I guide tones', () => {
   const harmony = majorHarmony('C');
@@ -49,4 +49,15 @@ test('minor scales, seventh chord qualities and functional minor cadences in eve
   assert.deepEqual(scaleHarmony('C', 'naturalMinor').progression.map((chord) => chord.symbol), ['Dm7♭5', 'G7', 'Cm7']);
   assert.deepEqual(scaleHarmony('C', 'harmonicMinor').progression.map((chord) => chord.symbol), ['Dm7♭5', 'G7', 'Cm(maj7)']);
   assert.deepEqual(scaleHarmony('C', 'melodicMinor').progression.map((chord) => chord.symbol), ['Dm7', 'G7', 'Cm(maj7)']);
+});
+
+test('random scale tonic covers major and every minor without immediate repeats', () => {
+  for (const type of SCALE_TYPES) {
+    const keys = keysFor(type);
+    for (let index = 0; index < keys.length; index++) {
+      assert.equal(randomScaleKey(type, null, () => (index + 0.5) / keys.length), keys[index]);
+    }
+    assert.equal(randomScaleKey(type, keys[0], () => 0), keys[1]);
+    assert.equal(randomScaleKey(type, keys[0], () => 0.999999), keys.at(-1));
+  }
 });
